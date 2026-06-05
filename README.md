@@ -1,4 +1,12 @@
+
 # Stop AI Animations – uBlock Origin Filter List
+
+
+## 🌍 README in other languages
+
+- [فارسی (Persian)](#فارسی)
+- [Português (Portuguese)](#português)
+
 
 **uBlock Origin filter list** to stop all loading spinners, typing indicators, progress bars, and SVG animations on AI websites (ChatGPT, Google AI Studio, Gemini, GapGPT) — reducing CPU usage and visual noise.
 
@@ -66,13 +74,6 @@ See the [LICENSE](LICENSE) file for details.
 
 ---
 
-## 🌍 README in other languages
-
-- [فارسی (Persian)](#فارسی)
-- [Português (Portuguese)](#português)
-
----
-
 # فارسی
 
 ## داستان من (چرا این فیلترها را ساختم)
@@ -113,7 +114,7 @@ See the [LICENSE](LICENSE) file for details.
 - یک **Pull Request** بزنید و نام گیتهاب (و اسم واقعی اگر دوست دارید) را بنویسید
 - من درخواست شما را **مرج** می‌کنم و با **نام و لینک پروفایل گیتابتان** در همین README از شما قدردانی می‌کنم
 
-همچنین می‌توانید از طریق **Issue** پیشنهادهای خود را بدهید. حتی ایده‌های کوچک خوش‌آمد است.
+همچنین می‌توانید از طریق **Issue** پیشنهادهای خود را بدهید.
 
 با هم این فهرست فیلتر را بهبود می‌دهیم تا وب برای همه سریع‌تر شود.
 
