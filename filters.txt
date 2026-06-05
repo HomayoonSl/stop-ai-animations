@@ -1,0 +1,128 @@
+! ============================================================
+! 1. ChatGPT (chatgpt.com & chat.openai.com)
+!    Only stop animations – no hiding of elements
+! ============================================================
+
+! Stop spinner animations
+chatgpt.com##[class*="spinner"]:style(animation: none !important;)
+! Stop loading animations
+chatgpt.com##[class*="loading"]:style(animation: none !important;)
+! Stop loader animations
+chatgpt.com##[class*="loader"]:style(animation: none !important;)
+! Stop typing animations
+chatgpt.com##[class*="typing"]:style(animation: none !important;)
+! Stop cursor animations
+chatgpt.com##[class*="cursor"]:style(animation: none !important;)
+! Stop animations on elements with aria-busy="true"
+chatgpt.com##[aria-busy="true"]:style(animation: none !important;)
+! Stop result-streaming class animations
+chatgpt.com##.result-streaming:style(animation: none !important;)
+! Stop pulse class animations
+chatgpt.com##.pulse:style(animation: none !important;)
+! Stop progressbar role animations
+chatgpt.com##[role="progressbar"]:style(animation: none !important;)
+
+! Same rules for chat.openai.com (legacy domain)
+chat.openai.com##[class*="spinner"]:style(animation: none !important;)
+chat.openai.com##[class*="loading"]:style(animation: none !important;)
+chat.openai.com##[class*="loader"]:style(animation: none !important;)
+chat.openai.com##[class*="typing"]:style(animation: none !important;)
+chat.openai.com##[class*="cursor"]:style(animation: none !important;)
+chat.openai.com##[aria-busy="true"]:style(animation: none !important;)
+chat.openai.com##.result-streaming:style(animation: none !important;)
+chat.openai.com##.pulse:style(animation: none !important;)
+chat.openai.com##[role="progressbar"]:style(animation: none !important;)
+
+! ============================================================
+! 2. Google AI Studio (aistudio.google.com)
+!    Hide upgrade box, thinking text, spinners, loaders, typing,
+!    progressbars, SVG animations, and global transitions
+! ============================================================
+
+! Hide upgrade card wrapper
+aistudio.google.com##.upgrade-card-wrapper
+! Hide thinking shimmer text
+aistudio.google.com##span.thinking-shimmer:style(display: none !important;)
+! Hide any span with "thinking" in class
+aistudio.google.com##span[class*="thinking"]:style(display: none !important;)
+
+! Stop and hide spinners
+aistudio.google.com##[class*="spinner"]:style(animation: none !important; display: none !important;)
+! Stop and hide loading indicators
+aistudio.google.com##[class*="loading"]:style(animation: none !important; display: none !important;)
+! Stop and hide loaders
+aistudio.google.com##[class*="loader"]:style(animation: none !important; display: none !important;)
+
+! Stop and hide typing indicators
+aistudio.google.com##[class*="typing"]:style(animation: none !important; display: none !important;)
+! Stop cursor animations (keep visible)
+aistudio.google.com##[class*="cursor"]:style(animation: none !important;)
+
+! Stop animations on aria-busy elements
+aistudio.google.com##[aria-busy="true"]:style(animation: none !important;)
+! Stop and hide progressbar elements
+aistudio.google.com##[role="progressbar"]:style(animation: none !important; display: none !important;)
+
+! Stop all SVG animations
+aistudio.google.com##svg *:style(animation: none !important;)
+
+! Global stop of all animations and transitions for this site
+aistudio.google.com##*:style(animation: none !important; transition: none !important;)
+
+! Hide specific spinner span
+aistudio.google.com##span.material-symbols-outlined.spin
+
+! ============================================================
+! 3. Gemini (gemini.google.com)
+!    Stop and hide loading/typing indicators, stop progressbar animations
+! ============================================================
+
+! Stop and hide loading indicators
+gemini.google.com##[class*="loading"]:style(animation: none !important; display: none !important;)
+! Stop and hide typing indicators
+gemini.google.com##[class*="typing"]:style(animation: none !important; display: none !important;)
+! Stop animations on aria-busy elements
+gemini.google.com##[aria-busy="true"]:style(animation: none !important;)
+
+! ============================================================
+! 4. Global rules (all websites)
+!    Only stop animations – do NOT hide elements
+!    (Optional transition rule commented out by default)
+! ============================================================
+
+! Stop spinner animations globally
+*##[class*="spinner"]:style(animation: none !important;)
+! Stop loading animations globally
+*##[class*="loading"]:style(animation: none !important;)
+! Stop loader animations globally
+*##[class*="loader"]:style(animation: none !important;)
+! Stop typing animations globally
+*##[class*="typing"]:style(animation: none !important;)
+! Stop cursor animations globally
+*##[class*="cursor"]:style(animation: none !important;)
+! Stop pulse animations globally
+*##[class*="pulse"]:style(animation: none !important;)
+! Stop animations on aria-busy elements globally
+*##[aria-busy="true"]:style(animation: none !important;)
+! Stop animations on progressbar role globally
+*##[role="progressbar"]:style(animation: none !important;)
+! Stop result-streaming class animations globally
+*##.result-streaming:style(animation: none !important;)
+! Stop all SVG animations globally
+*##svg *:style(animation: none !important;)
+
+! Optional: disable all transitions globally for lower CPU usage
+! May break hover effects on some sites – uncomment if needed
+! *##*:style(transition: none !important;)
+
+! ============================================================
+! 5. GapGPT (gapgpt.app) - stop spinner animations
+! ============================================================
+
+! Stop CSS animations on the specific spinner class
+gapgpt.app##.q-spinner.response-loading-spinner:style(animation: none !important;)
+! Stop all <animate> SVG elements (they cause CPU usage)
+gapgpt.app##svg animate:style(animation: none !important;)
+! General fallback for any spinner/loading class
+gapgpt.app##[class*="spinner"]:style(animation: none !important;)
+gapgpt.app##[class*="loading"]:style(animation: none !important;)
