@@ -54,14 +54,69 @@ aistudio.google.com##[class*="loading"]:style(animation: none !important; displa
 aistudio.google.com##[class*="loader"]:style(animation: none !important; display: none !important;)
 
 ! Stop and hide typing indicators
-aistudio.google.com##[class*="typing"]:style(animation: none !important; display: none !important;)
+!aistudio.google.com##[class*="typing"]:style(animation: none !important; display: none !important;)
 ! Stop cursor animations (keep visible)
-aistudio.google.com##[class*="cursor"]:style(animation: none !important;)
+!aistudio.google.com##[class*="cursor"]:style(animation: none !important;)
 
 ! Stop animations on aria-busy elements
 aistudio.google.com##[aria-busy="true"]:style(animation: none !important;)
 ! Stop and hide progressbar elements
-aistudio.google.com##[role="progressbar"]:style(animation: none !important; display: none !important;)
+!aistudio.google.com##[role="progressbar"]:style(animation: none !important; display: none !important;)
+
+! Stop all SVG animations
+aistudio.google.com##svg *:style(animation: none !important;)
+
+! Global stop of all animations and transitions for this site
+aistudio.google.com##*:style(animation: none !important; transition: none !important;)
+
+! ============================================================
+! 2. Google AI Studio (aistudio.google.com)
+!    Hide upgrade boxes, promo cards, empty-state tiles, thinking
+!    text, spinners, loaders, typing indicators, progressbars,
+!    SVG animations, and global transitions
+! ============================================================
+
+! Hide upgrade card wrapper
+aistudio.google.com##.upgrade-card-wrapper
+
+! Hide navbar promo card (Gemini upgrade promo)
+aistudio.google.com##ms-navbar-promo-card[data-promo-id="upgrade"]
+
+! Fallback: hide inner promo wrapper and button if the custom element remains
+aistudio.google.com##ms-navbar-promo-card .promo-card-wrapper
+aistudio.google.com##ms-navbar-promo-card button.promo-card
+
+! Optional aggressive fallback: hide any ms-navbar-promo-card
+! Uncomment only if the data-promo-id changes or the card still appears
+! aistudio.google.com##ms-navbar-promo-card
+
+! Hide empty-state example tiles (tile cards with animated halo)
+aistudio.google.com##.empty-state__examples
+
+! Hide the animated halo inside tiles (extra safety if container rule is not enough)
+aistudio.google.com##.tile__halo:style(display: none !important;)
+
+! Hide thinking shimmer text
+aistudio.google.com##span.thinking-shimmer:style(display: none !important;)
+! Hide any span with "thinking" in class
+aistudio.google.com##span[class*="thinking"]:style(display: none !important;)
+
+! Stop and hide spinners
+aistudio.google.com##[class*="spinner"]:style(animation: none !important; display: none !important;)
+! Stop and hide loading indicators
+aistudio.google.com##[class*="loading"]:style(animation: none !important; display: none !important;)
+! Stop and hide loaders
+aistudio.google.com##[class*="loader"]:style(animation: none !important; display: none !important;)
+
+! Stop and hide typing indicators
+!aistudio.google.com##[class*="typing"]:style(animation: none !important; display: none !important;)
+! Stop cursor animations (keep visible)
+!aistudio.google.com##[class*="cursor"]:style(animation: none !important;)
+
+! Stop animations on aria-busy elements
+aistudio.google.com##[aria-busy="true"]:style(animation: none !important;)
+! Stop and hide progressbar elements
+!aistudio.google.com##[role="progressbar"]:style(animation: none !important; display: none !important;)
 
 ! Stop all SVG animations
 aistudio.google.com##svg *:style(animation: none !important;)
@@ -70,7 +125,21 @@ aistudio.google.com##svg *:style(animation: none !important;)
 aistudio.google.com##*:style(animation: none !important; transition: none !important;)
 
 ! Hide specific spinner span
-aistudio.google.com##span.material-symbols-outlined.spin
+!aistudio.google.com##span.material-symbols-outlined.spin
+
+
+! Remove the expensive Gaussian blur filter inside the thinking mark
+aistudio.google.com##ms-thinking-mark feGaussianBlur:style(stdDeviation: 0 !important;)
+aistudio.google.com##ms-thinking-mark g[filter]:style(filter: none !important;)
+
+! Hide specific spinner span
+!aistudio.google.com##span.material-symbols-outlined.spin
+
+! Optional aggressive fallback: hide any ms-navbar-promo-card
+! Uncomment only if the data-promo-id changes or the card still appears
+! aistudio.google.com##ms-navbar-promo-card
+! Hide specific spinner span
+!aistudio.google.com##span.material-symbols-outlined.spin
 
 ! ============================================================
 ! 3. Gemini (gemini.google.com)
@@ -78,11 +147,11 @@ aistudio.google.com##span.material-symbols-outlined.spin
 ! ============================================================
 
 ! Stop and hide loading indicators
-gemini.google.com##[class*="loading"]:style(animation: none !important; display: none !important;)
+!gemini.google.com##[class*="loading"]:style(animation: none !important; display: none !important;)
 ! Stop and hide typing indicators
-gemini.google.com##[class*="typing"]:style(animation: none !important; display: none !important;)
+!gemini.google.com##[class*="typing"]:style(animation: none !important; display: none !important;)
 ! Stop animations on aria-busy elements
-gemini.google.com##[aria-busy="true"]:style(animation: none !important;)
+!gemini.google.com##[aria-busy="true"]:style(animation: none !important;)
 
 ! ============================================================
 ! 4. Global rules (all websites)
@@ -126,3 +195,44 @@ gapgpt.app##svg animate:style(animation: none !important;)
 ! General fallback for any spinner/loading class
 gapgpt.app##[class*="spinner"]:style(animation: none !important;)
 gapgpt.app##[class*="loading"]:style(animation: none !important;)
+
+
+! ============================================================
+! Perplexity – Stop morphing send button, placeholder animation,
+! and keep chat background static
+! ============================================================
+
+! 1. Stop all transitions/animations on buttons inside the composer
+perplexity.ai##[data-ask-input-container="true"] button:style(transition: none !important; animation: none !important;)
+perplexity.ai##[data-ask-input-container="true"] button *:style(transition: none !important; animation: none !important;)
+
+! 2. Specifically target voice mode and send buttons
+perplexity.ai##button[aria-label="Use voice mode"]:style(transition: none !important; animation: none !important;)
+perplexity.ai##button[aria-label="Use voice mode"] *:style(transition: none !important; animation: none !important;)
+perplexity.ai##button[aria-label="Send"]:style(transition: none !important; animation: none !important;)
+perplexity.ai##button[aria-label="Send"] *:style(transition: none !important; animation: none !important;)
+
+! 3. Freeze the placeholder animation (blur, scale, opacity)
+perplexity.ai##.origin-left[style*="opacity"]:style(opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; animation: none !important;)
+perplexity.ai##[aria-hidden="true"]:style(transition: none !important; animation: none !important;)
+
+! 4. Static chat background (no transparency/glass effect)
+perplexity.ai##body:style(background-color: var(--bg-base) !important;)
+perplexity.ai##main:style(background-color: var(--bg-base) !important;)
+perplexity.ai##[data-ask-input-container="true"]:style(background-color: var(--bg-base) !important;)
+perplexity.ai##div[data-appearance="framed"]:style(background-color: var(--bg-base) !important;)
+perplexity.ai##div._frame_1v8p5_1:style(background-color: var(--bg-base) !important;)
+
+! 5. Global kill for remaining animations/transitions/blur on Perplexity
+perplexity.ai##*:style(animation: none !important; transition: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;)
+perplexity.ai##[style*="blur"]:style(filter: none !important;)
+perplexity.ai##[style*="mask-image"]:style(mask-image: none !important; -webkit-mask-image: none !important;)
+
+perplexity.ai##[data-ask-input-container="true"] div[class*="origin-left"]:style(display: none !important;)
+perplexity.ai##[data-ask-input-container="true"] div[class*="line-clamp-2"][class*="max-h-[3em]"]:style(display: none !important;)
+
+perplexity.ai##button[aria-label="Use voice mode"]:style(display: none !important;)
+
+perplexity.ai##button[aria-label="Send"]:style(transition: none !important; animation: none !important;)
+perplexity.ai##button[aria-label="Send"] *:style(transition: none !important; animation: none !important;)
+
